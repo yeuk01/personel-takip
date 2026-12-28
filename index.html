@@ -1,0 +1,162 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Personel Takip</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{--bg:#eef2f4;--kart:#fff;--yazi:#14242b;--soluk:#5d7078;--cizgi:#dbe3e6;--ana:#0d4f5c;--art:#147a45;--eksi:#b8362c}
+body.koyu{--bg:#0e191d;--kart:#17262c;--yazi:#e8f0f2;--soluk:#94a9b0;--cizgi:#2b4047;--art:#55c98b;--eksi:#ff897d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--yazi);font:15px "Segoe UI",system-ui,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;background:var(--ana);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+header b{flex:1;font-size:18px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--kart);border-top:1px solid var(--cizgi);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;padding:16px 2px;border-top:3px solid transparent}
+nav button.sec{border-top-color:var(--ana);font-weight:700}
+main{max-width:760px;margin:auto;padding:12px}
+button,input,select{font:inherit;padding:9px 12px;border:1px solid var(--cizgi);border-radius:8px;background:var(--kart);color:var(--yazi)}
+.ana{background:var(--ana);color:#fff;border-color:var(--ana)}.wa{background:#1a7f4b;color:#fff}
+.hero{background:var(--ana);color:#fff;border-radius:14px;padding:16px}.hero strong{display:block;font-size:34px}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:4px 12px;margin:10px 0}
+.s{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--cizgi)}.s:last-child{border:0}
+.d{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
+small{display:block;color:var(--soluk)}h3{margin:18px 0 4px}.art{color:var(--art)}.eksi{color:var(--eksi)}.sil{opacity:.45;text-decoration:line-through}
+#o{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:auto;padding:calc(10px + env(safe-area-inset-top)) 10px calc(20px + env(safe-area-inset-bottom))}
+#kagit{--kart:#fff;--yazi:#111;--soluk:#555;--cizgi:#ddd;--art:#147a45;--eksi:#b8362c;background:#fff;color:#111;padding:14px;max-width:760px;margin:auto}
+#kagit button,#kagit input,#kagit .d{display:none}#kagit .hero{color:#111;background:#fff;border:1px solid #ddd}
+dialog{width:90%;max-width:380px;border:0;border-radius:14px;background:var(--kart);color:var(--yazi)}
+dialog label{display:block;margin:10px 0}dialog input,dialog select{display:block;width:100%}
+
+/* uygulama şablonu */
+:root{--bg:#f3f5f8;--kart:#fff;--yazi:#101c2c;--soluk:#667589;--cizgi:#e3e8ef;--ana:#14386b;--vurgu:#2463c9}
+body.koyu{--bg:#0c131f;--kart:#151f30;--yazi:#e9eef6;--soluk:#93a2b8;--cizgi:#27344a;--vurgu:#6ea3ff}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding-left:16px;padding-right:16px}header b{font-size:19px}
+header button,header select{background:rgba(255,255,255,.14);border-color:transparent;color:#fff;padding:7px 10px}header option{color:#000}
+button{cursor:pointer;font-weight:600;min-height:42px}button:active{filter:brightness(.92)}:focus-visible{outline:3px solid var(--vurgu)}
+.ana{background:var(--vurgu);border-color:var(--vurgu)}
+main{padding:14px}h3{font-size:16px;margin:22px 2px 8px}
+.hero{background:var(--ana);border-radius:18px;padding:20px}.hero strong{font-size:36px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kart{border-radius:14px;padding:4px 14px}b{font-variant-numeric:tabular-nums}
+.kutu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.kutu div{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:10px;min-width:0}.kutu b{display:block;font-size:15px;overflow-wrap:anywhere}
+.kisi{display:flex;align-items:center;gap:12px}.av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--vurgu);color:#fff;font-style:normal;font-weight:700}
+nav{max-width:100%}nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:var(--soluk);font-size:12px;padding:8px 2px}
+nav button.sec{color:var(--vurgu);border-top-color:var(--vurgu)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#kagit .av{display:none}#kagit .kutu div{background:#fff}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.iki div{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:12px}.iki b{display:block;font-size:17px}
+img.av{object-fit:cover}.g{display:flex;gap:8px;align-items:flex-end;height:110px;padding-top:10px}.g>div{flex:1;text-align:center;font-size:11px}.g span{display:flex;gap:2px;align-items:flex-end;justify-content:center;height:80px}.g i{width:10px;background:var(--art)}.g i+i{background:var(--eksi)}
+dialog{margin-bottom:8px;width:calc(100% - 16px);max-width:480px}dialog button{min-width:47%}
+@media print{body>*:not(#o){display:none!important}#o{position:static}#o .d{display:none}}
+</style></head><body>
+<header><button id="geriB" onclick="geriTus()">‹ Geri</button><b id="bas"></b>
+<select id="donem"><option value="0">Bugün</option><option value="6">7 gün</option><option value="29" selected>30 gün</option><option value="t">Tümü</option><option value="o">Tarih seç</option></select>
+<button onclick="ekranPdf()">PDF</button></header>
+<main id="m"></main><nav id="n"></nav>
+<div id="o" hidden><div class="d"><button onclick="geriTus()">‹ Geri</button><button class="ana" onclick="pdf(0)">PDF indir</button><button class="wa" onclick="pdf(1)">PDF gönder</button><button id="yz" onclick="print()">Yazdır</button></div><div id="kagit"></div></div>
+<dialog id="d"></dialog>
+<script>
+var K='ptakip',V=JSON.parse(localStorage.getItem(K)||'null')||{p:[],t:[],a:{yemek:150,tema:'',msg:'Sayın {ad}, kalan bakiyeniz: {bakiye}'}};
+var sayfa='ana',sec=null,acik=null,alt='Özet',yol=[],bas='',son='';
+var AD={gelir:'Gelir',gider:'Masraf',odeme:'Ödeme',avans:'Avans',yemek:'Yemek',red:'Yemek reddi',calisma:'Günlük toplam',izin:'İzin',kesinti:'Kesinti'};
+var BASLIK={ana:'Personel Takip',kasa:'Kasa',per:'Cariler',ayar:'Ayarlar'};
+function $(i){return document.getElementById(i)}
+function gun(n){var d=new Date();d.setDate(d.getDate()-(n||0));return d.toLocaleDateString('sv')}
+function tl(x){return(+x||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'})}
+function e(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function kisi(id){return V.p.find(function(p){return p.id==id})}
+function kaydet(){try{localStorage.setItem(K,JSON.stringify(V))}catch(h){alert('Kayıt yapılamadı: depolama dolu.')}otoYaz();ciz()}
+function aralik(){var v=$('donem').value;return V.t.filter(function(x){if(v=='t')return true;if(v=='o')return(!bas||x.tarih>=bas)&&(!son||x.tarih<=son);return x.tarih>=gun(+v)&&x.tarih<=gun()})}
+function topla(l){var t=[].slice.call(arguments,1);return l.reduce(function(a,x){return a+(!x.sil&&t.indexOf(x.tur)>-1?x.tutar:0)},0)}
+function cikis(l){return topla(l,'gider','odeme','avans','yemek')}
+function kisinin(l,id){return l.filter(function(x){return x.pid==id})}
+function bakiye(id){var l=kisinin(V.t,id);return topla(l,'calisma','yemek')-topla(l,'odeme','avans','kesinti')}
+function dgm(a,f,c){return'<button class="'+(c||'')+'" onclick="'+f+'">'+a+'</button> '}
+function sat(a,b,c){return'<div class="s"><span>'+a+'</span><b class="'+(c||'')+'">'+b+'</b></div>'}
+function kart(h){return'<div class="kart">'+h+'</div>'}
+function liste(l){return kart(l.slice().sort(function(a,b){return b.tarih.localeCompare(a.tarih)||b.id-a.id}).map(function(x){
+ var p=kisi(x.pid),arti=x.tur=='gelir'||x.tur=='calisma';
+ return'<div class="s'+(x.sil?' sil':'')+'"><span>'+(p?e(p.ad)+': ':'')+AD[x.tur]+(x.tur=='gelir'||x.g?' ('+x.kanal+')':'')+'<small>'+x.tarih+' '+e(x.not)+'</small></span><b class="'+(arti?'art':'eksi')+'">'+tl(x.tutar)+'</b><span class="d">'+dgm('Düzenle','islem(0,0,'+x.id+')')+dgm(x.sil?'Yinele':'Geri al','iptal('+x.id+')')+'</span></div>'}).join('')||'<p>Kayıt yok.</p>')}
+function gelirler(l){return l.filter(function(x){return!x.sil&&(x.tur=='gelir'||x.g)})}
+function gT(l){return gelirler(l).reduce(function(a,x){return a+x.tutar},0)}
+function av(p){return p.foto?'<img class="av" src="'+p.foto+'" alt="">':'<i class="av">'+e(p.ad.charAt(0).toLocaleUpperCase('tr'))+'</i>'}
+function odenen(l){return topla(l,'avans','odeme')}
+function cariler(){return'<div class="d"><input id="q" placeholder="Personel ara" oninput="ara()"><select id="f" onchange="ara()"><option>Tümü</option><option value="1">Alacağı olan</option><option value="-1">Borçlu</option></select></div>'+kart(V.p.map(function(p){var i=p.id,b=bakiye(i);
+ return'<div class="k" data-b="'+Math.sign(b)+'"><div class="s" onclick="ac('+i+')"><span class="kisi">'+av(p)+'<span>'+e(p.ad)+'<small>Ödenen '+tl(odenen(kisinin(V.t,i)))+'</small></span></span><span><small>Kalan</small><b>'+tl(b)+(acik==i?' ▴':' ▾')+'</b></span></div>'+(acik==i?'<div class="d">'+dgm('+ Günlük toplam',"islem('calisma',"+i+")",'ana')+dgm('+ Avans',"islem('avans',"+i+")")+dgm('− Kesinti',"islem('kesinti',"+i+")")+dgm('WhatsApp','whatsapp('+i+')','wa')+dgm('Geçmiş / Detay','detay('+i+')')+dgm('Hesap ekstresi','ekstre('+i+')')+'</div>':'')+'</div>'}).join('')||'<p>Henüz personel yok. Cariler ekranından ekleyin.</p>')}
+function hesap(l){return kart(sat('Günlük toplamlar',tl(topla(l,'calisma')),'art')+sat('Yemek',tl(topla(l,'yemek')),'art')+sat('Ödenen (avans)',tl(odenen(l)),'eksi')+sat('Kesinti',tl(topla(l,'kesinti')),'eksi'))}
+function hero(a,b){return'<div class="hero">'+a+'<strong>'+tl(b)+'</strong></div>'}
+function iki(g,c,ek){return'<div class="iki"><div><small>'+ek+' gelir</small><b class="art">'+tl(g)+'</b></div><div><small>'+ek+' gider</small><b class="eksi">'+tl(c)+'</b></div></div>'}
+function grafik(){var a=[],m=1,d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5);for(var i=0;i<6;i++){var k=d.toLocaleDateString('sv').slice(0,7),l=V.t.filter(function(x){return x.tarih.slice(0,7)==k}),o=[d.toLocaleDateString('tr-TR',{month:'short'}),gT(l),cikis(l)];m=Math.max(m,o[1],o[2]);a.push(o);d.setMonth(d.getMonth()+1)}
+ return'<h3>Son 6 ay: gelir (yeşil), gider (kırmızı)</h3>'+kart('<div class="g">'+a.map(function(o){return'<div><span><i style="height:'+o[1]/m*80+'px"></i><i style="height:'+o[2]/m*80+'px"></i></span>'+o[0]+'</div>'}).join('')+'</div>')}
+function hizli(t){if(!V.p.length)return alert('Önce personel ekleyin.');var o=V.p.map(function(p,i){return(i+1)+'. '+p.ad});form('Personel seç',[['k','Personel','sec',o[0],o]],function(r){islem(t,V.p[parseInt(r.k)-1].id)})}
+function rapor(tip){var k=gun().slice(0,tip=='g'?10:7),l=V.t.filter(function(x){return!x.sil&&x.tur!='red'&&x.tarih.indexOf(k)==0});
+ onizle(tip=='g'?'Günlük kasa raporu':'Aylık gelir-gider raporu',iki(gT(l),cikis(l),'Dönem')+kart(sat('Net',tl(gT(l)-cikis(l))))+liste(l));$('kagit').querySelector('small').textContent='Dönem: '+k}
+var S={
+ana:function(){var t=V.t.filter(function(x){return x.tarih==gun()}),g=gT(V.t),c=cikis(V.t);
+ var bekle=V.p.filter(function(p){return!t.some(function(x){return!x.sil&&x.pid==p.id&&(x.tur=='yemek'||x.tur=='red')})});
+ return hero('Net kasa',g-c)+iki(g,c,'Toplam')+iki(gT(t),cikis(t),'Bugünkü')+'<h3>Hızlı işlemler</h3><div class="d">'+dgm('+ Günlük toplam',"hizli('calisma')",'ana')+dgm('+ Avans',"hizli('avans')")+dgm('− Masraf',"islem('gider')")+dgm('+ Personel','personel()')+'</div>'+grafik()+'<h3>Personel ('+V.p.length+')</h3>'+cariler()+'<h3>Bekleyen yemek onayları</h3>'+kart(bekle.map(function(p){return'<div class="s"><span>'+e(p.ad)+'<small>'+tl(p.yemek||V.a.yemek)+'</small></span><span>'+dgm('Onayla','yemek('+p.id+",'yemek')",'ana')+dgm('Reddet','yemek('+p.id+",'red')")+'</span></div>'}).join('')||'<p>Bekleyen yok.</p>')+'<h3>Son 10 işlem</h3>'+liste(V.t.slice().sort(function(a,b){return b.id-a.id}).slice(0,10))},
+kasa:function(l){var g=gT(l),c=cikis(l),h=hero('Güncel kasa bakiyesi',gT(V.t)-cikis(V.t))+'<div class="d">'+dgm('Günlük kasa raporu',"rapor('g')")+dgm('Aylık gelir-gider raporu',"rapor('a')")+'</div><div class="d">'+['Özet','Gelir','Gider','Cariler'].map(function(a){return dgm(a,"alt='"+a+"';ciz()",alt==a?'ana':'')}).join('')+'</div>';
+ var gelir=kart(['Nakit','Havale / EFT','Kredi kartı'].map(function(k){return sat(k,tl(gT(l.filter(function(x){return x.kanal==k}))),'art')}).join('')+sat('Dönem geliri',tl(g),'art'));
+ var gider=kart(['avans','yemek','gider','odeme'].map(function(t){return sat(AD[t],tl(topla(l,t)),'eksi')}).join('')+sat('Dönem gideri',tl(c),'eksi'));
+ var mb='<div class="d">'+dgm('− Masraf ekle',"islem('gider')",'ana')+'</div>';
+ if(alt=='Gelir')return h+gelir+liste(l.filter(function(x){return x.tur=='gelir'||x.g}));
+ if(alt=='Gider')return h+gider+mb+liste(l.filter(function(x){return['gider','avans','yemek','odeme'].indexOf(x.tur)>-1}));
+ if(alt=='Cariler')return h+V.p.map(function(p){return'<h3>'+e(p.ad)+'</h3>'+hesap(kisinin(l,p.id))+kart(sat('Kalan',tl(bakiye(p.id))))}).join('');
+ return h+mb+'<h3>Gelir</h3>'+gelir+'<h3>Gider</h3>'+gider+kart(sat('Dönem neti',tl(g-c)))+grafik()},
+per:function(l){var p=kisi(sec);if(!p)return'<div class="d">'+dgm('+ Personel ekle','personel()','ana')+'</div>'+cariler();
+ var i=p.id,x=kisinin(l,i),t=kisinin(V.t,i);
+ return'<div class="d kisi">'+av(p)+'<b>'+e(p.ad)+'</b></div>'+hero('Kalan',bakiye(i))+kart(sat('Toplam ödenen',tl(odenen(t)),'eksi'))+'<div class="d">Tarih aralığı: <input type="date" value="'+bas+'" onchange="tarihSec(0,this.value)"><input type="date" value="'+son+'" onchange="tarihSec(1,this.value)"></div><div class="d">'+dgm('+ Günlük toplam',"islem('calisma',"+i+")",'ana')+dgm('+ Avans',"islem('avans',"+i+")")+dgm('− Kesinti',"islem('kesinti',"+i+")")+dgm('WhatsApp','whatsapp('+i+')','wa')+dgm('Hesap ekstresi','ekstre('+i+')')+dgm('Fotoğraf','foto('+i+')')+dgm('Düzenle','personel('+i+')')+dgm('Sil','silP('+i+')')+'</div>'+hesap(x)+liste(x)},
+ayar:function(){var o=oto();return'<div class="d">'+dgm('Yemek ücreti ve mesaj şablonu','ayar()')+dgm('Açık / koyu tema',"V.a.tema=V.a.tema?'':'koyu';kaydet()")+dgm('Yedekle','yedek()')+'</div>'+kart('<p>Yedekten yükle</p><input type="file" accept=".json" onchange="yukle(this.files[0])">')+'<h3>Otomatik yedekler</h3>'+kart(Object.keys(o).sort().reverse().map(function(k){return'<div class="s"><span>'+k+'</span>'+dgm('Geri yükle',"otoYukle('"+k+"')")+'</div>'}).join('')||'<p>Henüz yok.</p>')+'<h3>Silinen personel</h3>'+kart((V.c||[]).map(function(p){return'<div class="s"><span>'+e(p.ad)+'</span>'+dgm('Geri getir','getir('+p.id+')')+'</div>'}).join('')||'<p>Yok.</p>')+'<h3>Silinen işlemler</h3>'+liste(V.t.filter(function(x){return x.sil}))}};
+function oto(){try{return JSON.parse(localStorage.getItem(K+'_oto'))||{}}catch(h){return{}}}
+function otoYaz(){var o=oto();o[gun()]=JSON.stringify(V,function(k,v){return k=='foto'?undefined:v});Object.keys(o).sort().slice(0,-7).forEach(function(k){delete o[k]});try{localStorage.setItem(K+'_oto',JSON.stringify(o))}catch(h){}}
+function otoYukle(k){if(!confirm(k+' yedeği yüklensin mi?'))return;var f={};V.p.concat(V.c||[]).forEach(function(p){f[p.id]=p.foto});V=JSON.parse(oto()[k]);V.p.forEach(function(p){p.foto=f[p.id]});localStorage.setItem(K,JSON.stringify(V));ciz()}
+function getir(id){V.p.push(V.c.find(function(p){return p.id==id}));V.c=V.c.filter(function(p){return p.id!=id});kaydet()}
+function tarihSec(i,v){if(i)son=v;else bas=v;$('donem').value='o';ciz()}
+function foto(id){var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){var m=new Image();m.onload=function(){var c=document.createElement('canvas'),s=Math.min(m.width,m.height);c.width=c.height=120;c.getContext('2d').drawImage(m,(m.width-s)/2,(m.height-s)/2,s,s,0,0,120,120);kisi(id).foto=c.toDataURL('image/jpeg',.7);kaydet()};m.src=URL.createObjectURL(f.files[0])};f.click()}
+function ciz(){document.body.className=V.a.tema;$('bas').textContent=BASLIK[sayfa];$('geriB').hidden=sayfa=='ana'&&acik==null;
+ var tarih=$('donem').value=='o'?'<div class="d"><input type="date" value="'+bas+'" onchange="bas=this.value;ciz()"><input type="date" value="'+son+'" onchange="son=this.value;ciz()"></div>':'';
+ $('m').innerHTML=tarih+S[sayfa](aralik());
+ $('n').innerHTML=[['ana','Ana sayfa','M3 11l9-8 9 8M5 10v10h14V10'],['kasa','Kasa','M3 7h18v13H3zM3 7l3-4h12l3 4M15 13h3'],['per','Cariler','M16 21v-2a4 4 0 00-8 0v2M12 11a4 4 0 100-8 4 4 0 000 8'],['ayar','Ayarlar','M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4']].map(function(a){return dgm('<svg viewBox="0 0 24 24"><path d="'+a[2]+'"/></svg>'+a[1],"git('"+a[0]+"')",sayfa==a[0]?'sec':'')}).join('')}
+function git(s,id){yol.push([sayfa,sec,acik]);sayfa=s;sec=id||null;acik=null;ciz();scrollTo(0,0)}
+function detay(id){git('per',id)}
+function ac(id){acik=acik==id?null:id;ciz()}
+// Geri: önce pencere, sonra ekstre, açık cari, önceki ekran. Ana ekranda false döner.
+function geri(){if($('d').open){$('d').close('');return true}if(!$('o').hidden){$('o').hidden=true;return true}if(acik!=null){acik=null;ciz();return true}
+ if(yol.length){var y=yol.pop();sayfa=y[0];sec=y[1];acik=y[2];ciz();return true}if(sayfa!='ana'){sayfa='ana';ciz();return true}return false}
+function geriTus(){geri()}
+function form(baslik,alanlar,tamam){var d=$('d');d.innerHTML='<form method="dialog"><h3>'+baslik+'</h3>'+alanlar.map(function(a){
+  var v=e(a[3]==null?'':a[3]);return'<label>'+a[1]+(a[2]=='sec'?'<select name="'+a[0]+'">'+a[4].map(function(o){return'<option'+(o==a[3]?' selected':'')+'>'+o+'</option>'}).join('')+'</select>':'<input name="'+a[0]+'" type="'+a[2]+'" step="any" value="'+v+'">')+'</label>'}).join('')+'<button class="ana" value="ok">Kaydet</button> <button value="" formnovalidate>Vazgeç</button></form>';
+ d.returnValue='';d.onclose=function(){if(d.returnValue!='ok')return;var o={};alanlar.forEach(function(a){o[a[0]]=d.querySelector('[name='+a[0]+']').value});tamam(o)};d.showModal()}
+function islem(t,pid,id){var x=V.t.find(function(y){return y.id==id})||{id:Date.now(),tur:t,pid:pid,tarih:gun(),tutar:'',not:'',kanal:'Nakit'};
+ var f=[['tutar','Tutar (TL)','number',x.tutar],['tarih','Tarih','date',x.tarih],['not','Açıklama','text',x.not]];
+ if(x.tur=='gelir'||x.tur=='calisma')f.push(['kanal','Tür','sec',x.kanal,['Nakit','Havale / EFT','Kredi kartı']]);
+ if(x.tur=='gider')f.unshift(f.pop());
+ form(AD[x.tur],f,function(o){o.tutar=+o.tutar||0;o.tarih=o.tarih||gun();if(x.tur=='calisma')o.g=1;Object.assign(x,o);if(V.t.indexOf(x)<0)V.t.push(x);kaydet()})}
+function personel(id){var p=kisi(id)||{id:Date.now(),ad:'',tel:'',yemek:''};
+ form('Personel',[['ad','Ad soyad','text',p.ad],['tel','WhatsApp no (90 5xx...)','tel',p.tel],['yemek','Yemek ücreti (boşsa genel)','number',p.yemek]],function(o){Object.assign(p,o);if(V.p.indexOf(p)<0)V.p.push(p);kaydet()})}
+function silP(id){if(confirm('Personel silinsin mi? Kasa hareketleri kalır.')){(V.c=V.c||[]).push(kisi(id));V.p=V.p.filter(function(p){return p.id!=id});sec=acik=null;kaydet()}}
+function yemek(id,t){V.t.push({id:Date.now(),tur:t,pid:id,tarih:gun(),tutar:t=='red'?0:+(kisi(id).yemek||V.a.yemek),not:''});kaydet()}
+function iptal(id){var x=V.t.find(function(y){return y.id==id});x.sil=!x.sil;kaydet()}
+function ayar(){form('Ayarlar',[['yemek','Günlük yemek ücreti','number',V.a.yemek],['msg','WhatsApp metni: {ad} {bakiye}','text',V.a.msg]],function(o){o.yemek=+o.yemek||0;Object.assign(V.a,o);kaydet()})}
+function ara(){var q=$('q').value.toLocaleLowerCase('tr'),f=$('f').value;[].forEach.call(document.querySelectorAll('.k'),function(k){k.hidden=k.querySelector('.s').textContent.toLocaleLowerCase('tr').indexOf(q)<0||(f!='Tümü'&&k.dataset.b!=f)})}
+function whatsapp(id){var p=kisi(id),m=V.a.msg.replace('{ad}',p.ad).replace('{bakiye}',tl(bakiye(id)));window.open('https://wa.me/'+String(p.tel||'').replace(/\D/g,'')+'?text='+encodeURIComponent(m),'_blank')}
+function onizle(baslik,html){$('kagit').innerHTML='<h2>'+e(baslik)+'</h2><small>Tarih: '+gun()+', dönem: '+$('donem').selectedOptions[0].text+'</small>'+html;$('o').hidden=false;$('o').scrollTop=0}
+function ekranPdf(){onizle(BASLIK[sayfa],$('m').innerHTML)}
+function ekstre(id){var l=kisinin(aralik(),id);onizle(kisi(id).ad+' hesap ekstresi',hesap(l)+kart(sat('Kalan bakiye (tüm zamanlar)',tl(bakiye(id))))+liste(l.filter(function(x){return!x.sil&&x.tur!='red'})))}
+function ver(blob,ad,paylas){var C=window.Capacitor;
+ if(C&&C.isNativePlatform()){var r=new FileReader();r.onload=function(){C.Plugins.Filesystem.writeFile({path:ad,data:r.result.split(',')[1],directory:'CACHE'}).then(function(f){return C.Plugins.Share.share({files:[f.uri]})}).catch(function(h){alert(h.message)})};r.readAsDataURL(blob);return}
+ var f=new File([blob],ad,{type:blob.type});
+ if(paylas&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;a.click()}
+function pdf(paylas){if(!window.html2pdf)return alert('PDF için internet bağlantısı gerekli.');$('o').scrollTop=0;
+ html2pdf().set({margin:8,html2canvas:{scale:2,scrollY:0}}).from($('kagit')).outputPdf('blob').then(function(b){ver(b,'ekstre-'+gun()+'.pdf',paylas)})}
+function yedek(){ver(new Blob([JSON.stringify(V)],{type:'application/json'}),'yedek-'+gun()+'.json',1)}
+function yukle(f){f.text().then(function(s){var y=JSON.parse(s);if(!y.p||!y.t||!y.a)throw 0;if(confirm('Mevcut veriler değişsin mi?')){V=y;kaydet()}}).catch(function(){alert('Geçerli bir yedek değil.')})}
+$('donem').onchange=ciz;ciz();
+var C=window.Capacitor;
+if(C&&C.isNativePlatform())$('yz').hidden=true;else if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
+if(C&&C.isNativePlatform())C.Plugins.App.addListener('backButton',function(){if(!geri()&&confirm('Uygulamadan çıkılsın mı?'))C.Plugins.App.exitApp()});
+else{history.pushState(1,'');window.onpopstate=function(){if(geri()||!confirm('Uygulamadan çıkılsın mı?'))history.pushState(1,'');else history.back()}}
+</script></body></html>
