@@ -3,6 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Personel Takip</title>
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Personel Takip">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 :root{--bg:#eef2f4;--kart:#fff;--yazi:#14242b;--soluk:#5d7078;--cizgi:#dbe3e6;--ana:#0d4f5c;--art:#147a45;--eksi:#b8362c}
@@ -51,6 +52,7 @@ img.av{object-fit:cover}.g{display:flex;gap:8px;align-items:flex-end;height:110p
 dialog{margin-bottom:8px;width:calc(100% - 16px);max-width:480px}dialog button{min-width:47%}
 @media print{body>*:not(#o){display:none!important}#o{position:static}#o .d{display:none}}
 .on{background:#178a4c;color:#fff}.red{background:#c2352b;color:#fff}
+input,select{font-size:16px}
 </style></head><body>
 <header><button id="geriB" onclick="geriTus()">‹ Geri</button><b id="bas"></b>
 <select id="donem"><option value="0">Bugün</option><option value="6">7 gün</option><option value="29" selected>30 gün</option><option value="t">Tümü</option><option value="o">Tarih seç</option></select>
@@ -168,7 +170,12 @@ function ekranPdf(){onizle(BASLIK[sayfa],$('m').innerHTML)}
 function ekAralik(){form('Tarih aralığı',[['b','Başlangıç','date',bas],['s','Bitiş','date',son]],function(o){bas=o.b;son=o.s;$('donem').value='o';ciz();ekstre(ekId)})}
 var ekId;
 function ekstre(id){ekId=id;var l=kisinin(aralik(),id);onizle(kisi(id).ad+' hesap ekstresi',hesap(l)+kart(sat('Kalan bakiye (tüm zamanlar)',tl(bakiye(id))))+liste(l.filter(function(x){return!x.sil&&x.tur!='red'})));$('ta').hidden=false}
+var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+// iPhone paylaşım menüsünü yalnızca yeni bir dokunuşla açar, bu yüzden önce düğme gösterilir
+function iosAc(blob,ad){var f=new File([blob],ad,{type:blob.type}),d=$('d');d.onclose=null;d.innerHTML='<h3>Dosya hazır</h3><button class="ana" id="ac">Aç / Paylaş</button> <button id="kp">Kapat</button>';
+ $('kp').onclick=function(){d.close()};$('ac').onclick=function(){d.close();if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else location.href=URL.createObjectURL(blob)};d.showModal()}
 function ver(blob,ad,paylas){var C=window.Capacitor;
+ if(IOS&&!APK())return iosAc(blob,ad);
  if(!paylas&&!APK()){var g=document.createElement('a');g.href=URL.createObjectURL(blob);g.target='_blank';g.click();return}
  if(C&&C.isNativePlatform()){var r=new FileReader();r.onload=function(){C.Plugins.Filesystem.writeFile({path:ad,data:r.result.split(',')[1],directory:'CACHE'}).then(function(f){return paylas?C.Plugins.Share.share({files:[f.uri]}):C.Plugins.FileOpener.open({filePath:f.uri,contentType:'application/pdf',openWithDefault:false})}).catch(function(h){alert(h.message)})};r.readAsDataURL(blob);return}
  var f=new File([blob],ad,{type:blob.type});
@@ -179,7 +186,9 @@ function pdf(paylas){if(!window.html2pdf)return alert('PDF için internet bağla
 function yukle(f){f.text().then(function(s){var y=JSON.parse(s);if(!y.p||!y.t||!y.a)throw 0;if(confirm('Mevcut veriler değişsin mi?')){V=y;kaydet()}}).catch(function(){alert('Geçerli bir yedek değil.')})}
 $('donem').onchange=ciz;ciz();
 var C=window.Capacitor;
-if(C&&C.isNativePlatform())$('yz').hidden=true;else if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
+if(C&&C.isNativePlatform())$('yz').hidden=true;else if(IOS)$('yz').hidden=true;
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if(C&&C.isNativePlatform()){}else if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
 if(C&&C.isNativePlatform())C.Plugins.App.addListener('backButton',function(){if(!geri()&&confirm('Uygulamadan çıkılsın mı?'))C.Plugins.App.exitApp()});
-else{history.pushState(1,'');window.onpopstate=function(){if(geri()||!confirm('Uygulamadan çıkılsın mı?'))history.pushState(1,'');else history.back()}}
+else{history.pushState(1,'');window.onpopstate=function(){if(geri()||IOS||!confirm('Uygulamadan çıkılsın mı?'))history.pushState(1,'');else history.back()}}
 </script></body></html>
