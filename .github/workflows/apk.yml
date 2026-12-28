@@ -6,13 +6,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: {node-version: 22}
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: {distribution: temurin, java-version: 21}
       - run: npm install && mkdir www && cp index.html www/ && cp node_modules/html2pdf.js/dist/html2pdf.bundle.min.js www/html2pdf.js && sed -i "s|https://cdnjs[^\"]*|html2pdf.js|" www/index.html
       - run: npx cap add android && npx cap sync android
+      - name: Depolama izni
+        run: |
+          sed -i 's#<application#<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/><uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/><application android:requestLegacyExternalStorage="true"#' android/app/src/main/AndroidManifest.xml
       - run: cd android && ./gradlew assembleDebug
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk PersonelTakip.apk
       - uses: softprops/action-gh-release@v2
