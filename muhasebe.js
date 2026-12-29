@@ -5,6 +5,12 @@
   const current = () => state.firms.find(f => f.id === state.currentFirm);
   let view = 'gelir', newType = 'gelir', full = null;
 
+  // İsim üstte, tutar altta (uzun isimler kesilmez)
+  document.head.insertAdjacentHTML('beforeend', '<style>' +
+    '.fc-r1,.report-firm-head{flex-direction:column;align-items:flex-start;gap:4px}' +
+    '.fc-name,.report-firm-name{flex:none;width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}' +
+    '</style>');
+
   // Görünümü türe göre süz; kayıt sırasında her zaman tüm liste yazılır
   const origSave = save;
   save = function(){ const cur = state.firms; if (full) state.firms = full; origSave(); state.firms = cur; };
